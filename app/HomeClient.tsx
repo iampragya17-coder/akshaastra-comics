@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
@@ -178,44 +179,22 @@ function CursorFollow({ splitTop }: { splitTop: () => number | null }) {
 
 function ThresholdSigil() {
   return (
-    <svg
-      viewBox="0 0 120 170"
-      width="140"
-      height="198"
-      fill="none"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+    <Image
+      src="/sigil.webp"
+      alt=""
       aria-hidden="true"
-    >
-      <line x1="60" y1="70" x2="60" y2="158" stroke="#cfd3d6" strokeWidth="6" />
-      <g style={{ animation: "electricFlickerB 3.4s linear infinite" }}>
-        <path d="M60 6 L60 56" stroke="#c7cdd1" strokeWidth="8" />
-        <path d="M60 2 L50 22 L70 22 Z" fill="#c7cdd1" stroke="none" />
-      </g>
-      <g style={{ animation: "electricFlickerA 2.6s linear infinite" }}>
-        <path d="M27 16 Q18 48 54 64" stroke="#ffd23f" strokeWidth="9" fill="none" />
-        <path d="M22 8 L18 30 L36 18 Z" fill="#ffd23f" stroke="none" />
-        <g style={{ animation: "rayPulse 1.8s ease-in-out infinite" }}>
-          <line x1="14" y1="14" x2="2" y2="10" stroke="#ffd23f" strokeWidth="2.4" />
-          <line x1="12" y1="24" x2="0" y2="24" stroke="#ffd23f" strokeWidth="2.4" />
-          <line x1="14" y1="34" x2="3" y2="40" stroke="#ffd23f" strokeWidth="2.4" />
-        </g>
-      </g>
-      <g style={{ animation: "electricFlickerC 3.1s linear infinite" }}>
-        <path d="M93 16 Q102 48 66 64" stroke="#5fc3ff" strokeWidth="9" fill="none" />
-        <path d="M98 8 L102 30 L84 18 Z" fill="#5fc3ff" stroke="none" />
-        <ellipse cx="99" cy="30" rx="2.6" ry="4" fill="#5fc3ff" stroke="none" style={{ animation: "dripFall 2.2s ease-in infinite" }} />
-        <ellipse cx="90" cy="48" rx="2.2" ry="3.4" fill="#5fc3ff" stroke="none" style={{ animation: "dripFall 2.2s ease-in .9s infinite" }} />
-      </g>
-      <ellipse cx="60" cy="102" rx="21" ry="12" stroke="#e8e6df" strokeWidth="3.5" />
-      <path d="M39 102 Q34 92 27 90 M34 96 Q28 92 22 94" stroke="#e8e6df" strokeWidth="2" />
-      <path d="M81 102 Q86 92 93 90 M86 96 Q92 92 98 94" stroke="#e8e6df" strokeWidth="2" />
-      <path d="M42 92 Q40 84 34 80 M46 89 Q45 82 41 76" stroke="#e8e6df" strokeWidth="1.6" />
-      <path d="M78 92 Q80 84 86 80 M74 89 Q75 82 79 76" stroke="#e8e6df" strokeWidth="1.6" />
-      <g style={{ transformOrigin: "60px 102px", animation: "eyeBlink 3.2s ease-in-out infinite" }}>
-        <circle cx="60" cy="102" r="5.4" fill="#ffb347" stroke="none" />
-      </g>
-    </svg>
+      width={176}
+      height={176}
+      priority
+      unoptimized
+      style={{
+        width: "clamp(126px,17vw,176px)",
+        height: "auto",
+        display: "block",
+        filter:
+          "drop-shadow(0 0 28px rgba(25,211,197,.30)) drop-shadow(0 8px 20px rgba(0,0,0,.55))",
+      }}
+    />
   );
 }
 
