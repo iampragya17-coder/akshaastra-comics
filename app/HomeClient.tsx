@@ -187,10 +187,23 @@ function ThresholdSigil() {
         display: "block",
         width: "clamp(126px,17vw,176px)",
         aspectRatio: "1 / 1",
-        filter:
-          "drop-shadow(0 0 28px rgba(25,211,197,.30)) drop-shadow(0 8px 20px rgba(0,0,0,.55))",
+        filter: "drop-shadow(0 8px 20px rgba(0,0,0,.55))",
       }}
     >
+      {/* rim glow, breathing behind the disc */}
+      <span
+        className="sigil-rim"
+        style={{
+          position: "absolute",
+          inset: "-1.5%",
+          borderRadius: "50%",
+          pointerEvents: "none",
+          boxShadow:
+            "0 0 24px 5px rgba(25,211,197,.50), 0 0 58px 14px rgba(25,211,197,.20), 0 0 96px 26px rgba(25,211,197,.10)",
+          animation: "sigilRim 6.8s ease-in-out infinite",
+          willChange: "opacity, transform",
+        }}
+      />
       {/* the sigil with the eye flattened to its lid */}
       <Image src="/sigil-base.webp" alt="" fill sizes="176px" priority unoptimized style={layer} />
       {/* the open eye, squashed shut once every 5.4s */}
