@@ -178,23 +178,38 @@ function CursorFollow({ splitTop }: { splitTop: () => number | null }) {
 }
 
 function ThresholdSigil() {
+  const layer = { objectFit: "contain" as const };
   return (
-    <Image
-      src="/sigil.webp"
-      alt=""
+    <span
       aria-hidden="true"
-      width={176}
-      height={176}
-      priority
-      unoptimized
       style={{
-        width: "clamp(126px,17vw,176px)",
-        height: "auto",
+        position: "relative",
         display: "block",
+        width: "clamp(126px,17vw,176px)",
+        aspectRatio: "1 / 1",
         filter:
           "drop-shadow(0 0 28px rgba(25,211,197,.30)) drop-shadow(0 8px 20px rgba(0,0,0,.55))",
       }}
-    />
+    >
+      {/* the sigil with the eye flattened to its lid */}
+      <Image src="/sigil-base.webp" alt="" fill sizes="176px" priority unoptimized style={layer} />
+      {/* the open eye, squashed shut once every 5.4s */}
+      <Image
+        src="/sigil-eye.webp"
+        alt=""
+        fill
+        sizes="176px"
+        priority
+        unoptimized
+        className="sigil-eye"
+        style={{
+          ...layer,
+          transformOrigin: "48.24% 50.39%",
+          animation: "sigilBlink 5.4s ease-in-out infinite",
+          willChange: "transform",
+        }}
+      />
+    </span>
   );
 }
 
